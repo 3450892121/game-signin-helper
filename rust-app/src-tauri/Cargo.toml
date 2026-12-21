@@ -1,0 +1,46 @@
+[package]
+name = "game-signin-helper"
+version = "3.0.0"
+edition = "2021"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["tray-icon","image-png"] }
+tauri-plugin-single-instance = "2"
+serde = {version="1",features=["derive"]}
+serde_json = "1"
+tokio = { version = "1", features=["full"] }
+reqwest = {version="0.12",default-features=false,features=["json","rustls-tls","cookies","gzip"]}
+tokio-tungstenite = {version="0.24",features=["rustls-tls-webpki-roots"]}
+futures-util = "0.3"
+chrono = {version="0.4",features=["serde"]}
+md-5 = "0.10"
+aes = "0.8"
+ecb = "0.1"
+base64 = "0.22"
+rand = "0.8"
+hex = "0.4"
+regex = "1"
+url = "2"
+urlencoding = "2"
+encoding_rs = "0.8"
+lettre = {version="0.11",default-features=false,features=["tokio1-rustls-tls","smtp-transport","builder"]}
+windows-sys = {version="0.59",features=["Win32_Security_Cryptography","Win32_Foundation","Win32_System_Memory","Win32_System_Registry"]}
+winreg = "0.55"
+aes-gcm = "0.10"
+
+[dev-dependencies]
+tempfile = "3"
+
+[profile.release]
+lto = true
+codegen-units = 1
+opt-level = "s"
+strip = true
+panic = "abort"
+
+[features]
+default = ["custom-protocol"]
+custom-protocol = ["tauri/custom-protocol"]
